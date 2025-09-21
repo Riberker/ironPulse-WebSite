@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IronPulse Fitness — Your Stronger Tomorrow</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial'],
+          },
+          colors: {
+            brand: {
+              50:  '#eef7ff',
+              100: '#d6ecff',
+              200: '#aeddff',
+              300: '#7ecbff',
+              400: '#46b1ff',
+              500: '#158aff',  /* Primary */
+              600: '#0f6cdb',
+              700: '#0c53b0',
+              800: '#0a418a',
+              900: '#0a376f',
+            },
+            charcoal: '#0e1320',
+            ink: '#0a0f1c'
+          },
+          boxShadow: {
+            glow: '0 10px 30px rgba(21,138,255,.35)',
+            soft: '0 10px 25px rgba(0,0,0,.25)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* Smooth scroll and scroll behavior */
+    html { scroll-behavior: smooth; }
+    /* Glass blur for header */
+    .glass {
+      backdrop-filter: saturate(160%) blur(10px);
+      -webkit-backdrop-filter: saturate(160%) blur(10px);
+    }
+    /* Gradient ring for avatar placeholders */
+    .ring-gradient {
+      position: relative;
+    }
+    .ring-gradient::before {
+      content: '';
+      position: absolute; inset: -2px;
+      border-radius: 9999px;
+      background: conic-gradient(from 180deg, #158aff, #7ecbff, #46b1ff, #158aff);
+      z-index: 0;
+    }
+    .ring-gradient > div {
+      position: relative; z-index: 1;
+    }
+    /* Simple fade in animation */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp .7s ease forwards; }
+  </style>
+</head>
+<body class="font-sans bg-ink text-white antialiased">
+  <!-- Sticky Header -->
+  <header class="fixed top-0 inset-x-0 z-50 glass bg-ink/60 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex items-center justify-between h-16">
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-xl bg-brand-500/15 grid place-content-center shadow-glow border border-brand-500/30">
+            <!-- Dumbbell SVG -->
+            <svg width="20" height="20" viewBox="0 0 24 24" class="text-brand-400">
+              <path fill="currentColor" d="M4 7h2v10H4V7zm14 0h2v10h-2V7zM8 9h2v6H8V9zm6 0h2v6h-2V9zM3 10h1v4H3v-4zm17 0h1v4h-1v-4zM11 11h2v2h-2v-2z"/>
+            </svg>
+          </div>
+          <span class="text-lg font-semibold tracking-tight">IronPulse</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6">
+          <a href="#classes" class="hover:text-brand-300/90 transition">Classes</a>
+          <a href="#schedule" class="hover:text-brand-300/90 transition">Schedule</a>
+          <a href="#trainers" class="hover:text-brand-300/90 transition">Trainers</a>
+          <a href="#pricing" class="hover:text-brand-300/90 transition">Pricing</a>
+          <a href="#bmi" class="hover:text-brand-300/90 transition">IMC</a>
+          <a href="#contact" class="px-4 py-2 rounded-xl bg-brand-500 hover:bg-brand-400 text-white shadow-glow transition">Join Now</a>
+        </nav>
+
+        <!-- Mobile menu toggle -->
+        <button id="menuBtn" aria-label="Open menu" class="md:hidden p-2 rounded-lg border border-white/10 hover:bg-white/5 transition">
+          <svg width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M3 6h18v2H3zM3 11h18v2H3zM3 16h18v2H3z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="md:hidden hidden border-t border-white/10">
+      <div class="px-6 py-3 flex flex-col gap-3 bg-ink/80">
+        <a href="#classes" class="py-2 hover:text-brand-300">Classes</a>
+        <a href="#schedule" class="py-2 hover:text-brand-300">Schedule</a>
+        <a href="#trainers" class="py-2 hover:text-brand-300">Trainers</a>
+        <a href="#pricing" class="py-2 hover:text-brand-300">Pricing</a>
+        <a href="#bmi" class="py-2 hover:text-brand-300">IMC</a>
+        <!-- Adicione um botão de alternância no header, ao lado da navegação -->
+<button id="themeToggle" aria-label="Toggle theme" class="ml-4 p-2 rounded-lg border border-white/10 hover:bg-white/5 transition">
+  🌞
+</button>
+
+        <a href="#contact" class="py-2 rounded-lg text-center bg-brand-500 hover:bg-brand-400 shadow-glow">Join Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="relative overflow-hidden pt-28">
+    <div class="absolute inset-0 bg-gradient-to-b from-charcoal via-ink to-ink"></div>
+    <div class="absolute -top-40 -right-40 w-[38rem] h-[38rem] rounded-full bg-brand-500/10 blur-3xl"></div>
+    <div class="absolute -bottom-20 -left-20 w-[32rem] h-[32rem] rounded-full bg-brand-400/10 blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-6 py-16 lg:py-24">
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div class="fade-up">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-brand-200 text-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> New: 7am HIIT Bootcamp
+          </span>
+          <h1 class="mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
+            Build Strength. Boost Energy. Be Unstoppable.
+          </h1>
+          <p class="mt-4 text-white/70 text-lg max-w-xl">
+            Premium classes, elite coaches, and a community that keeps you accountable. Your stronger tomorrow starts today.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a href="#pricing" class="px-6 py-3 rounded-xl bg-brand-500 hover:bg-brand-400 text-white shadow-glow transition">See Memberships</a>
+            <button id="openTrial" class="px-6 py-3 rounded-xl border border-white/15 hover:bg-white/5 transition">Start Free Trial</button>
+          </div>
+
+          <div class="mt-8 flex items-center gap-6 text-white/70">
+            <div class="flex -space-x-3">
+              <!-- Avatar placeholders -->
+              <div class="ring-gradient w-10 h-10 rounded-full"><div class="w-full h-full rounded-full bg-white/10 grid place-content-center">💪</div></div>
+              <div class="ring-gradient w-10 h-10 rounded-full"><div class="w-full h-full rounded-full bg-white/10 grid place-content-center">🏃‍♀️</div></div>
+              <div class="ring-gradient w-10 h-10 rounded-full"><div class="w-full h-full rounded-full bg-white/10 grid place-content-center">🧘‍♂️</div></div>
+            </div>
+            <span>Trusted by 2,500+ local members</span>
+          </div>
+        </div>
+
+        <!-- Hero visual -->
+        <div class="relative">
+          <div class="aspect-[4/5] rounded-3xl bg-gradient-to-br from-brand-500/15 to-white/5 border border-white/10 p-5 shadow-soft">
+            <div class="h-full w-full rounded-2xl bg-ink/70 grid place-content-center">
+              <!-- Stylized kettlebell SVG -->
+              <svg viewBox="0 0 120 120" class="w-40 h-40 text-brand-400 drop-shadow-[0_10px_30px_rgba(21,138,255,0.35)]">
+                <defs>
+                  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#7ecbff"/>
+                    <stop offset="100%" stop-color="#158aff"/>
+                  </linearGradient>
+                </defs>
+                <path fill="url(#g1)" d="M60 20c-11 0-20 9-20 20h8c0-6.6 5.4-12 12-12s12 5.4 12 12h8c0-11-9-20-20-20zm0 16c-20 0-36 16-36 36s16 36 36 36 36-16 36-36-16-36-36-36zm0 14c12.15 0 22 9.85 22 22s-9.85 22-22 22-22-9.85-22-22 9.85-22 22-22z"/>
+              </svg>
+              <p class="mt-6 text-center text-white/70">Strength, cardio, and mobility—designed for results.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Classes -->
+  <section id="classes" class="relative py-16 lg:py-24">
+    <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top_right,rgba(21,138,255,0.08),transparent_40%)]"></div>
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex items-end justify-between gap-6">
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-bold">Popular Classes</h2>
+          <p class="mt-2 text-white/70">Pick a program that fits your goals and schedule.</p>
+        </div>
+        <button id="bookAny" class="hidden sm:inline-flex px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10">Book a Class</button>
+      </div>
+
+      <div class="mt-8 grid md:grid-cols-3 gap-6">
+        <!-- Card -->
+        <div class="group rounded-2xl bg-white/5 border border-white/10 p-6 hover:border-brand-400/40 transition">
+          <div class="w-12 h-12 grid place-content-center rounded-xl bg-brand-500/15 text-brand-300 shadow-glow">
+            <span class="text-2xl">🔥</span>
+          </div>
+          <h3 class="mt-4 text-xl font-semibold">HIIT Burn</h3>
+          <p class="mt-2 text-white/70">High-intensity intervals to torch calories and boost endurance.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <span class="text-white/60 text-sm">45 mins · All levels</span>
+            <button data-class="HIIT Burn" class="book-btn px-3 py-2 rounded-lg bg-brand-500/90 hover:bg-brand-400 text-sm shadow-glow">Reserve</button>
+          </div>
+        </div>
+        <div class="group rounded-2xl bg-white/5 border border-white/10 p-6 hover:border-brand-400/40 transition">
+          <div class="w-12 h-12 grid place-content-center rounded-xl bg-brand-500/15 text-brand-300 shadow-glow">
+            <span class="text-2xl">🧘‍♀️</span>
+          </div>
+          <h3 class="mt-4 text-xl font-semibold">Power Yoga</h3>
+          <p class="mt-2 text-white/70">Strengthen your core and flow into better flexibility.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <span class="text-white/60 text-sm">60 mins · All levels</span>
+            <button data-class="Power Yoga" class="book-btn px-3 py-2 rounded-lg bg-brand-500/90 hover:bg-brand-400 text-sm shadow-glow">Reserve</button>
+          </div>
+        </div>
+        <div class="group rounded-2xl bg-white/5 border border-white/10 p-6 hover:border-brand-400/40 transition">
+          <div class="w-12 h-12 grid place-content-center rounded-xl bg-brand-500/15 text-brand-300 shadow-glow">
+            <span class="text-2xl">🏋️</span>
+          </div>
+          <h3 class="mt-4 text-xl font-semibold">Strength Lab</h3>
+          <p class="mt-2 text-white/70">Build lean muscle with progressive, coach-led training.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <span class="text-white/60 text-sm">50 mins · Intermediate</span>
+            <button data-class="Strength Lab" class="book-btn px-3 py-2 rounded-lg bg-brand-500/90 hover:bg-brand-400 text-sm shadow-glow">Reserve</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Schedule -->
+  <section id="schedule" class="py-16 lg:py-24 border-t border-white/10 bg-gradient-to-b from-ink to-charcoal/30">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex items-end justify-between gap-6">
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-bold">This Week’s Schedule</h2>
+          <p class="mt-2 text-white/70">Filter by day to find a time that works for you.</p>
+        </div>
+        <div class="flex gap-2 flex-wrap">
+          <button data-day="All" class="day-filter px-3 py-2 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10">All</button>
+          <button data-day="Mon" class="day-filter px-3 py-2 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10">Mon</button>
+          <button data-day="Tue" class="day-filter px-3 py-2 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10">Tue</button>
+          <button data-day="Wed" class="day-filter px-3 py-2 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10">Wed</button>
+          <button data-day="Thu" class="day-filter px-3 py-2 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10">Thu</button>
+          <button data-day="Fri" class="day-filter px-3 py-2 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10">Fri</button>
+        </div>
+      </div>
+
+      <div id="scheduleList" class="mt-8 grid lg:grid-cols-2 gap-4">
+        <!-- Schedule items render here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Trainers -->
+  <section id="trainers" class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center">
+        <h2 class="text-3xl sm:text-4xl font-bold">Meet Your Coaches</h2>
+        <p class="mt-2 text-white/70">Certified, friendly, and obsessed with your progress.</p>
+      </div>
+
+      <div class="mt-10 grid md:grid-cols-3 gap-6">
+        <!-- Trainer Card -->
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-6">
+          <div class="w-20 h-20 mx-auto ring-gradient rounded-full mb-4">
+            <div class="w-full h-full rounded-full bg-white/10 grid place-content-center text-3xl">🧢</div>
+          </div>
+          <h3 class="text-xl font-semibold text-center">Alex Carter</h3>
+          <p class="text-center text-white/60">Strength & Conditioning</p>
+          <p class="mt-3 text-sm text-white/70 text-center">Powerlifting pro with 8+ years coaching experience.</p>
+          <div class="mt-5 flex justify-center">
+            <button data-trainer="Alex Carter" class="meet-btn px-4 py-2 rounded-lg bg-brand-500/90 hover:bg-brand-400 shadow-glow">Book Intro</button>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-6">
+          <div class="w-20 h-20 mx-auto ring-gradient rounded-full mb-4">
+            <div class="w-full h-full rounded-full bg-white/10 grid place-content-center text-3xl">🧘</div>
+          </div>
+          <h3 class="text-xl font-semibold text-center">Maya Lin</h3>
+          <p class="text-center text-white/60">Yoga & Mobility</p>
+          <p class="mt-3 text-sm text-white/70 text-center">Certified yoga instructor focused on balance and breath.</p>
+          <div class="mt-5 flex justify-center">
+            <button data-trainer="Maya Lin" class="meet-btn px-4 py-2 rounded-lg bg-brand-500/90 hover:bg-brand-400 shadow-glow">Book Intro</button>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-6">
+          <div class="w-20 h-20 mx-auto ring-gradient rounded-full mb-4">
+            <div class="w-full h-full rounded-full bg-white/10 grid place-content-center text-3xl">🏃</div>
+          </div>
+          <h3 class="text-xl font-semibold text-center">Diego Santos</h3>
+          <p class="text-center text-white/60">Endurance & HIIT</p>
+          <p class="mt-3 text-sm text-white/70 text-center">Marathoner bringing speed and stamina to every session.</p>
+          <div class="mt-5 flex justify-center">
+            <button data-trainer="Diego Santos" class="meet-btn px-4 py-2 rounded-lg bg-brand-500/90 hover:bg-brand-400 shadow-glow">Book Intro</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="py-16 lg:py-24 border-t border-white/10 bg-gradient-to-b from-charcoal/40 to-ink">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center">
+        <h2 class="text-3xl sm:text-4xl font-bold">Memberships</h2>
+        <p class="mt-2 text-white/70">Simple plans. No hidden fees. Cancel anytime.</p>
+      </div>
+
+      <div class="mt-10 grid md:grid-cols-3 gap-6">
+        <!-- Plan -->
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-6">
+          <h3 class="text-xl font-semibold">Starter</h3>
+          <p class="mt-1 text-white/60">Great for getting moving</p>
+          <p class="mt-4 text-4xl font-extrabold">$29<span class="text-base font-semibold text-white/60">/mo</span></p>
+          <ul class="mt-6 space-y-2 text-white/80 text-sm">
+            <li>• Gym floor access</li>
+            <li>• 2 classes / week</li>
+            <li>• Locker room & showers</li>
+          </ul>
+          <button data-plan="Starter" class="plan-btn mt-6 w-full px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10">Choose Plan</button>
+        </div>
+
+        <div class="rounded-2xl bg-gradient-to-b from-brand-500/20 to-white/5 border border-brand-400/40 p-6 shadow-glow">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/20 text-brand-100 text-xs border border-brand-400/40">Most Popular</div>
+          <h3 class="mt-3 text-xl font-semibold">Unlimited</h3>
+          <p class="mt-1 text-white/60">All access, any day</p>
+          <p class="mt-4 text-4xl font-extrabold">$59<span class="text-base font-semibold text-white/60">/mo</span></p>
+          <ul class="mt-6 space-y-2 text-white/90 text-sm">
+            <li>• Unlimited classes</li>
+            <li>• All studio rooms</li>
+            <li>• Guest pass 1x/mo</li>
+          </ul>
+          <button data-plan="Unlimited" class="plan-btn mt-6 w-full px-4 py-3 rounded-xl bg-brand-500 hover:bg-brand-400 shadow-glow">Choose Plan</button>
+        </div>
+
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-6">
+          <h3 class="text-xl font-semibold">Personal Coach</h3>
+          <p class="mt-1 text-white/60">1:1 training add-on</p>
+          <p class="mt-4 text-4xl font-extrabold">$99<span class="text-base font-semibold text-white/60">/mo</span></p>
+          <ul class="mt-6 space-y-2 text-white/80 text-sm">
+            <li>• Weekly 1:1 session</li>
+            <li>• Custom plan</li>
+            <li>• Progress tracking</li>
+          </ul>
+          <button data-plan="Personal Coach" class="plan-btn mt-6 w-full px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10">Choose Plan</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BMI Calculator -->
+  <section id="bmi" class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-bold">IMC Calculator</h2>
+          <p class="mt-2 text-white/70">Check your Body Mass Index to set smart goals.</p>
+
+          <form id="bmiForm" class="mt-6 grid sm:grid-cols-2 gap-4" novalidate>
+            <div>
+              <label class="block text-sm text-white/70 mb-2">Height (cm)</label>
+              <input required type="number" min="50" max="260" step="1" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 outline-none focus:border-brand-400" />
+            </div>
+            <div>
+              <label class="block text-sm text-white/70 mb-2">Weight (kg)</label>
+              <input required type="number" min="20" max="300" step="0.1" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 outline-none focus:border-brand-400" />
+            </div>
+            <button type="submit" class="sm:col-span-2 mt-2 px-5 py-3 rounded-xl bg-brand-500 hover:bg-brand-400 shadow-glow">Calculate</button>
+          </form>
+
+          <div id="bmiResult" class="mt-6 hidden rounded-2xl border border-white/10 bg-white/5 p-5">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-white/60 text-sm">Your BMI</p>
+                <p id="bmiValue" class="text-3xl font-extrabold mt-1">22.4</p>
+              </div>
+              <div id="bmiTag" class="px-3 py-1 rounded-full text-sm bg-white/10 border border-white/10">Normal</div>
+            </div>
+            <p id="bmiAdvice" class="mt-4 text-white/70 text-sm">Keep up the great work with a balanced routine.</p>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-white/5 border border-white/10 p-6">
+          <h3 class="text-xl font-semibold">Why BMI?</h3>
+          <p class="mt-2 text-white/70">BMI is a simple measure that helps estimate body fat. Pair it with how you feel, your performance, and coach guidance.</p>
+          <ul class="mt-4 space-y-2 text-white/80 text-sm">
+            <li>• Underweight: less than 18.5</li>
+            <li>• Normal: 18.5 – 24.9</li>
+            <li>• Overweight: 25 – 29.9</li>
+            <li>• Obese: 30 or more</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials (simple slider) -->
+  <section class="py-16 lg:py-24 border-t border-white/10 bg-gradient-to-b from-ink to-charcoal/30">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center">
+        <h2 class="text-3xl sm:text-4xl font-bold">Member Love</h2>
+        <p class="mt-2 text-white/70">Real results from real people.</p>
+      </div>
+
+      <div class="relative mt-10">
+        <div class="overflow-hidden rounded-2xl border border-white/10">
+          <div id="testimonialTrack" class="flex transition-transform duration-500">
+            <!-- Slides -->
+            <div class="min-w-full p-8 bg-white/5">
+              <p class="text-xl leading-relaxed">“The coaches are amazing and the community keeps me consistent. I’ve never felt better.”</p>
+              <p class="mt-4 text-white/60">— Sam P.</p>
+            </div>
+            <div class="min-w-full p-8 bg-white/5">
+              <p class="text-xl leading-relaxed">“I dropped 8kg in 3 months and gained confidence I didn’t know I had.”</p>
+              <p class="mt-4 text-white/60">— Nia R.</p>
+            </div>
+            <div class="min-w-full p-8 bg-white/5">
+              <p class="text-xl leading-relaxed">“The Unlimited plan is worth every penny. Classes are fun and effective.”</p>
+              <p class="mt-4 text-white/60">— Jordan K.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 flex items-center justify-center gap-3">
+          <button id="prevTestimonial" class="p-2 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10">◀</button>
+          <button id="nextTestimonial" class="p-2 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10">▶</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-10">
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-bold">Come Say Hi 👋</h2>
+          <p class="mt-2 text-white/70">Questions or want a tour? Drop a note and we’ll get back within 24 hours.</p>
+
+          <form id="contactForm" class="mt-6 space-y-4" novalidate>
+            <div>
+              <label class="block text-sm text-white/70 mb-2">Your Name</label>
+              <input required type="text" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 outline-none focus:border-brand-400" />
+            </div>
+            <div>
+              <label class="block text-sm text-white/70 mb-2">Email</label>
+              <input required type="email" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 outline-none focus:border-brand-400" />
+            </div>
+            <div>
+              <label class="block text-sm text-white/70 mb-2">Message</label>
+              <textarea required rows="4" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 outline-none focus:border-brand-400"></textarea>
+            </div>
+            <button type="submit" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-brand-500 hover:bg-brand-400 shadow-glow">Send Message</button>
+          </form>
+
+          <div class="mt-6 text-white/70">
+            <p>Hours: Mon–Fri 6am–9pm · Sat 8am–6pm</p>
+            <p class="mt-1">Address: 123 Pulse Ave, Fit City</p>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-white/5 border border-white/10 p-6">
+          <h3 class="text-xl font-semibold">Free 7‑Day Pass</h3>
+          <p class="mt-2 text-white/70">Try any class and explore the gym. No commitment.</p>
+          <form id="trialForm" class="mt-4 grid sm:grid-cols-2 gap-4" novalidate>
+            <div class="sm:col-span-2">
+              <label class="block text-sm text-white/70 mb-2">Name</label>
+              <input required type="text" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 outline-none focus:border-brand-400" />
+            </div>
+            <div>
+              <label class="block text-sm text-white/70 mb-2">Email</label>
+              <input required type="email" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 outline-none focus:border-brand-400" />
+            </div>
+            <div>
+              <label class="block text-sm text-white/70 mb-2">Preferred Date</label>
+              <input required type="date" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 outline-none focus:border-brand-400" />
+            </div>
+            <button type="submit" class="sm:col-span-2 mt-2 px-5 py-3 rounded-xl bg-brand-500 hover:bg-brand-400 shadow-glow">Get Free Pass</button>
+          </form>
+          <p class="mt-3 text-xs text-white/50">Note: This is a sample demo. Submissions are handled locally for preview purposes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-8">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-white/60 text-sm">© <span id="year"></span> IronPulse Fitness. All rights reserved.</p>
+      <div class="flex items-center gap-4 text-white/70">
+        <a href="https://example.com" target="_blank" rel="noopener noreferrer" class="hover:text-brand-300">Website</a>
+        <a href="https://example.com" target="_blank" rel="noopener noreferrer" class="hover:text-brand-300">Instagram</a>
+        <a href="https://example.com" target="_blank" rel="noopener noreferrer" class="hover:text-brand-300">Facebook</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Booking / Plan Modal -->
+  <div id="modal" class="fixed inset-0 z-[60] hidden">
+    <div class="absolute inset-0 bg-black/60"></div>
+    <div class="relative max-w-md mx-auto mt-28 bg-ink border border-white/10 rounded-2xl p-6 shadow-soft">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h3 id="modalTitle" class="text-xl font-semibold">Book a Class</h3>
+          <p id="modalSubtitle" class="text-white/60 text-sm mt-1">Reserve your spot in seconds.</p>
+        </div>
+        <button id="closeModal" class="p-2 rounded-lg hover:bg-white/5 border border-white/10">✕</button>
+      </div>
+
+      <form id="modalForm" class="mt-5 space-y-4" novalidate>
+        <div id="classGroup">
+          <label class="block text-sm text-white/70 mb-2">Class</label>
+          <select class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-brand-400 outline-none">
+            <option>HIIT Burn</option>
+            <option>Power Yoga</option>
+            <option>Strength Lab</option>
+          </select>
+        </div>
+        <div id="planGroup" class="hidden">
+          <label class="block text-sm text-white/70 mb-2">Plan</label>
+          <select class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-brand-400 outline-none">
+            <option>Starter</option>
+            <option>Unlimited</option>
+            <option>Personal Coach</option>
+          </select>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm text-white/70 mb-2">Your Name</label>
+            <input required type="text" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 outline-none focus:border-brand-400" />
+          </div>
+          <div>
+            <label class="block text-sm text-white/70 mb-2">Email</label>
+            <input required type="email" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 outline-none focus:border-brand-400" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm text-white/70 mb-2">Preferred Date</label>
+          <input required type="date" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 outline-none focus:border-brand-400" />
+        </div>
+        <button type="submit" class="w-full px-5 py-3 rounded-xl bg-brand-500 hover:bg-brand-400 shadow-glow">Confirm</button>
+        <p class="text-xs text-white/50">Demo only: Submissions are stored locally for preview and not sent anywhere.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] hidden">
+    <div class="px-4 py-3 rounded-xl bg-emerald-500 text-white shadow-glow">Success! We’ve saved your request.</div>
+  </div>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    // Schedule data
+    const scheduleData = [
+      { id: 1, day: 'Mon', time: '07:00', name: 'HIIT Burn', coach: 'Diego', level: 'All' },
+      { id: 2, day: 'Mon', time: '18:00', name: 'Strength Lab', coach: 'Alex', level: 'Intermediate' },
+      { id: 3, day: 'Tue', time: '12:00', name: 'Power Yoga', coach: 'Maya', level: 'All' },
+      { id: 4, day: 'Wed', time: '07:00', name: 'Power Yoga', coach: 'Maya', level: 'All' },
+      { id: 5, day: 'Thu', time: '18:30', name: 'HIIT Burn', coach: 'Diego', level: 'All' },
+      { id: 6, day: 'Fri', time: '17:00', name: 'Strength Lab', coach: 'Alex', level: 'Intermediate' },
+    ];
+
+    const scheduleList = document.getElementById('scheduleList');
+    let activeDay = 'All';
+
+    function renderSchedule() {
+      const items = scheduleData.filter(s => activeDay === 'All' || s.day === activeDay);
+      // Create a fragment to update content without flashes
+      const frag = document.createDocumentFragment();
+      items.forEach(s => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl bg-white/5 border border-white/10 p-5 flex items-center justify-between';
+        card.innerHTML = `
+          <div>
+            <p class="text-white/90 font-semibold">${s.day} · ${s.time}</p>
+            <p class="text-white/70">${s.name} · Coach ${s.coach}</p>
+            <p class="text-white/50 text-sm">${s.level} · 45–60 mins</p>
+          </div>
+          <button data-class="${s.name}" class="book-btn px-4 py-2 rounded-lg bg-brand-500/90 hover:bg-brand-400 shadow-glow">Reserve</button>
+        `;
+        frag.appendChild(card);
+      });
+      scheduleList.innerHTML = '';
+      scheduleList.appendChild(frag);
+      bindBookButtons(); // rebind for new buttons
+    }
+
+    // Day filters
+    document.querySelectorAll('.day-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeDay = btn.dataset.day;
+        document.querySelectorAll('.day-filter').forEach(b => b.classList.remove('bg-brand-500','text-white','border-brand-400/50'));
+        btn.classList.add('bg-brand-500','text-white','border-brand-400/50');
+        renderSchedule();
+      });
+    });
+    renderSchedule(); // initial
+
+    // Modal controls
+    const modal = document.getElementById('modal');
+    const modalForm = document.getElementById('modalForm');
+    const classGroup = document.getElementById('classGroup');
+    const planGroup = document.getElementById('planGroup');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+
+    function openModal(type, preset) {
+      modal.classList.remove('hidden');
+      if (type === 'class') {
+        classGroup.classList.remove('hidden');
+        planGroup.classList.add('hidden');
+        modalTitle.textContent = 'Book a Class';
+        modalSubtitle.textContent = 'Reserve your spot in seconds.';
+        if (preset) classGroup.querySelector('select').value = preset;
+      } else if (type === 'plan') {
+        classGroup.classList.add('hidden');
+        planGroup.classList.remove('hidden');
+        modalTitle.textContent = 'Choose a Plan';
+        modalSubtitle.textContent = 'We’ll reach out to get you started.';
+        if (preset) planGroup.querySelector('select').value = preset;
+      }
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modalForm.reset();
+    }
+
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    // Bind reserve buttons (reusable after schedule render)
+    function bindBookButtons() {
+      document.querySelectorAll('.book-btn').forEach(btn => {
+        btn.onclick = () => openModal('class', btn.dataset.class);
+      });
+    }
+    bindBookButtons();
+
+    // Hero trial and generic book button
+    document.getElementById('openTrial').addEventListener('click', () => {
+      document.querySelector('#contact #trialForm input[type="text"]').focus({ preventScroll: false });
+      location.hash = '#contact';
+    });
+    const bookAny = document.getElementById('bookAny');
+    if (bookAny) bookAny.addEventListener('click', () => openModal('class'));
+
+    // Plan choose buttons
+    document.querySelectorAll('.plan-btn').forEach(btn => {
+      btn.addEventListener('click', () => openModal('plan', btn.dataset.plan));
+    });
+
+    // Meet buttons
+    document.querySelectorAll('.meet-btn').forEach(btn => {
+      btn.addEventListener('click', () => openModal('class', 'Intro Session'));
+    });
+
+    // Modal form submit (demo only)
+    const toast = document.getElementById('toast');
+    function showToast(msg = 'Success! We’ve saved your request.') {
+      toast.firstElementChild.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2200);
+    }
+
+    modalForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      closeModal();
+      showToast('Booked! We’ll email you shortly.');
+    });
+
+    // BMI form
+    const bmiForm = document.getElementById('bmiForm');
+    const bmiResult = document.getElementById('bmiResult');
+    const bmiValue = document.getElementById('bmiValue');
+    const bmiTag = document.getElementById('bmiTag');
+    const bmiAdvice = document.getElementById('bmiAdvice');
+
+    bmiForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const [heightInput, weightInput] = bmiForm.querySelectorAll('input');
+      const h = parseFloat(heightInput.value);
+      const w = parseFloat(weightInput.value);
+      if (!h || !w) return;
+      const bmi = w / Math.pow(h/100, 2);
+      const rounded = Math.round(bmi * 10) / 10;
+      bmiValue.textContent = rounded.toFixed(1);
+
+      let label = 'Normal', advice = 'Keep up the great work with a balanced routine.', color='bg-emerald-500/15 border-emerald-400/30';
+      if (rounded < 18.5) { label = 'Underweight'; advice = 'Add nutrient-dense foods and strength work.'; color='bg-amber-500/15 border-amber-400/30'; }
+      else if (rounded >= 25 && rounded < 30) { label = 'Overweight'; advice = 'Mix cardio with weights and focus on protein.'; color='bg-amber-500/15 border-amber-400/30'; }
+      else if (rounded >= 30) { label = 'Obese'; advice = 'Start gently, stay consistent, and consider 1:1 coaching.'; color='bg-rose-500/15 border-rose-400/30'; }
+
+      bmiTag.textContent = label;
+      bmiTag.className = 'px-3 py-1 rounded-full text-sm ' + color;
+      bmiAdvice.textContent = advice;
+      bmiResult.classList.remove('hidden');
+    });
+
+    // Contact form and trial form (demo handling)
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Thanks! We’ll be in touch soon.');
+    });
+    document.getElementById('trialForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Your 7‑day pass is reserved!');
+    });
+
+    // Testimonials slider
+    const track = document.getElementById('testimonialTrack');
+    const slides = track.children.length;
+    let index = 0;
+
+    function moveSlide(dir) {
+      index = (index + dir + slides) % slides;
+      track.style.transform = `translateX(-${index * 100}%)`;
+    }
+    document.getElementById('prevTestimonial').addEventListener('click', () => moveSlide(-1));
+    document.getElementById('nextTestimonial').addEventListener('click', () => moveSlide(1));
+    // Auto-advance
+    setInterval(() => moveSlide(1), 5000);
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9825c51ab1c44f6e',t:'MTc1ODQxNzkzOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
